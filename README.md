@@ -1,47 +1,48 @@
-# Superstore Sales Analysis
+# Florida Health Indicators
 
-Find which regions, categories and products drive a retailer's revenue and which ones lose money.
+How chronic disease and risk factors differ across Florida's 67 counties, using CDC data.
 
-**Status:** in progress · Level 1 · pandas basics · Project 1 of 10 in my [data analysis portfolio](https://github.com/ElpidioG/DataAnalysis)
+**Status:** in progress · Level 1 · pandas and charts · Project 1 of 10 in my [data analysis portfolio](https://github.com/ElpidioG/DataAnalysis)
 
 ## Business questions
 
-1. Which regions and categories bring in the most revenue and profit?
-2. Which products sell a lot but lose money?
-3. How do discounts affect profit?
-4. How do sales change by month and season?
+1. Which Florida counties have the highest rates of diabetes, obesity and high blood pressure?
+2. How does Miami-Dade compare with the state and the rest of the US?
+3. Which risk factors (smoking, inactivity, no insurance) move together across counties?
+4. Do counties with more routine checkups have less chronic disease?
 
 ## Features
 
-- [ ] Load the CSV and inspect columns, types and missing values
-- [ ] Clean dates and add order year, month and quarter columns
-- [ ] Revenue and profit by region, category and sub-category with `groupby`
-- [ ] Top 10 and bottom 10 products by profit
-- [ ] Monthly sales trend line chart
-- [ ] Discount vs profit scatter plot
-- [ ] Short summary of findings at the end of the notebook
+- [ ] Download the PLACES county file and filter to Florida
+- [ ] Reshape from one row per measure to one column per measure (`pivot`)
+- [ ] Top and bottom 10 counties for diabetes, obesity and high blood pressure
+- [ ] Miami-Dade vs Florida vs US comparison chart
+- [ ] Correlation heatmap between risk factors and outcomes
+- [ ] County map of Florida colored by diabetes rate (Plotly choropleth)
+- [ ] Summary of findings for a local health department
 
 ## Dataset
 
-- **Name:** [Superstore Sales](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
-- **Source:** Kaggle
-- **What's in it:** About 10,000 orders from a US retail chain (2014–2017)
+- **Name:** [CDC PLACES: Local Data for Better Health (county data)](https://www.cdc.gov/places/)
+- **Source:** Centers for Disease Control and Prevention
+- **What's in it:** 36 chronic disease measures for every US county, public domain
 - The raw data is not committed to this repo. See [`data/README.md`](data/README.md) for how to download it.
 
 ## Tech stack
 
 - Python 3
 - pandas
-- matplotlib
+- Plotly
+- seaborn
 - Jupyter
 
-**Concepts:** DataFrames, filtering, `groupby` and aggregation, date handling, bar and line charts
+**Concepts:** Filtering, `pivot`, correlation, comparison charts, choropleth maps
 
 ## Run locally
 
 ```bash
-git clone https://github.com/ElpidioG/superstore-sales-analysis.git
-cd superstore-sales-analysis
+git clone https://github.com/ElpidioG/florida-health-indicators.git
+cd florida-health-indicators
 pip install -r requirements.txt
 # download the dataset into data/ (see data/README.md)
 jupyter notebook notebooks/analysis.ipynb
@@ -50,7 +51,7 @@ jupyter notebook notebooks/analysis.ipynb
 ## Project structure
 
 ```
-superstore-sales-analysis/
+florida-health-indicators/
 ├── data/               # raw data (downloaded, not committed)
 ├── notebooks/
 │   └── analysis.ipynb  # the full analysis, step by step
